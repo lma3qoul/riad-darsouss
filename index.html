@@ -249,7 +249,7 @@ function sendWhatsApp() {
   const date = document.getElementById('checkin-input').value || 'Prochainement';
   const total = document.getElementById('total-display').textContent;
   const msg = `Bonjour ${CONFIG.nom},\nJe souhaite réserver en direct :\n- ${roomTxt}\n- Durée : ${nights} nuit(s)\n- Arrivée : ${date}\n- ${total}`;
-  window.open('https:' + 'https://wa.me' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
+  window.open('https://wa.me' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
 }
 
 
