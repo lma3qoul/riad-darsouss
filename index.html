@@ -904,6 +904,21 @@ initDates();
   const p = new URLSearchParams(location.search);
   const nom = p.get('nom');
   const ville = p.get('ville');
+    const waNum = (p.get('wa') || '212600044893').replace(/\D/g, '');
+  const bookBtn = document.querySelector('#booking button, .btn-reserve, [onclick*="openDemoModal"]');
+  if (bookBtn) {
+    bookBtn.onclick = function(e) {
+      e.preventDefault();
+      const hName = nom || 'Riad Dar Souss';
+      const room = document.getElementById('roomSelect')?.selectedOptions[0]?.text || '';
+      const d1 = document.getElementById('checkin')?.value || '';
+      const d2 = document.getElementById('checkout')?.value || '';
+      const summary = document.getElementById('staySummary')?.textContent || '';
+      const msg = `Bonjour ${hName},\nJe souhaite réserver en direct :\n• ${room}\n• Du ${d1} au ${d2}\n• ${summary}`;
+      window.open(['https:', '', 'wa.me', waNum + '?text=' + encodeURIComponent(msg)].join('/'), '_blank');
+    };
+  }
+
   if (nom) {
     document.title = nom + (ville ? ' • ' + ville : '');
     document.querySelectorAll('h1, .brand-name').forEach(el => { if (el.textContent.includes('Riad')) el.textContent = nom; });
