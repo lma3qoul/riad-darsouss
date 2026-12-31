@@ -972,6 +972,42 @@ initDates();
       </div>`;
   }
 })();
+// === TiqaPro Viral Share & vCard (.vcf) ===
+(function(){
+  if (new URLSearchParams(location.search).get('card') === '1') return;
+  const hName = new URLSearchParams(location.search).get('nom') || 'Riad Dar Souss';
+  const hCity = new URLSearchParams(location.search).get('ville') || 'Tiznit';
+  const waNum = (new URLSearchParams(location.search).get('wa') || '212600044893').replace(/\D/g, '');
+  const siteUrl = location.origin + location.pathname;
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'max-width:720px;margin:24px auto;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.05)';
+
+  const btnShare = document.createElement('button');
+  btnShare.innerHTML = '🎁 Partager avec un proche / شارك مع صديق';
+  btnShare.style.cssText = 'flex:1;min-width:220px;background:#062c22;color:#fbbf24;border:none;padding:13px 18px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer';
+  btnShare.onclick = function() {
+    const txt = `Je vous recommande ${hName} à ${hCity} — Réservation directe (-15% vs Booking) sans commission :\n${siteUrl}`;
+    window.open(['https:', '', 'wa.me', '?text=' + encodeURIComponent(txt)].join('/'), '_blank');
+  };
+
+  const btnVcf = document.createElement('button');
+  btnVcf.innerHTML = '📇 Enregistrer le contact / حفظ الرقم';
+  btnVcf.style.cssText = 'flex:1;min-width:220px;background:#b45309;color:#fff;border:none;padding:13px 18px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer';
+  btnVcf.onclick = function() {
+    const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${hName}\nORG:${hName} - ${hCity}\nTEL;TYPE=WORK,VOICE:+${waNum}\nURL:${siteUrl}\nEND:VCARD`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
+    a.download = `${hName.replace(/\s+/g, '_')}.vcf`;
+    a.click();
+  };
+
+  bar.appendChild(btnShare);
+  bar.appendChild(btnVcf);
+  const footer = document.querySelector('footer');
+  if (footer) footer.parentNode.insertBefore(bar, footer);
+  else document.body.appendChild(bar);
+})();
 
 </script>
 </body>
