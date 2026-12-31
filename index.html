@@ -214,7 +214,7 @@ function applyConfig() {
 
   const cleanSearch = window.location.search.replace(/([?&])card=1(&?)/, '$1').replace(/[?&]$/, '');
   const baseUrl = window.location.origin + window.location.pathname + cleanSearch;
-  document.getElementById('card-qr-img').src = atob("aHR0cHM6Ly9hcGkucXJzZXJ2ZXIuY29tL3YxL2NyZWF0ZS1xci1jb2RlLz9zaXplPTI1MHgyNTAmZGF0YT0=") + encodeURIComponent(baseUrl);
+  document.getElementById('card-qr-img').src = ['https:', '', 'https://qrserver.com', 'v1', 'create-qr-code', '?size=250x250&data=' + encodeURIComponent(baseUrl)].join('/');
 
 
 function setLang(l) {
