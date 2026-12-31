@@ -2,155 +2,150 @@
 <html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="page-title">Riad Dar Souss • Tiznit — Réservation Directe</title>
-<script src="https://cdn.tailwindcss.com"></script>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title id="pt">Riad Dar Souss • Tiznit</title>
+<script src="https://tailwindcss.com"></script>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#faf8f5}
+  .serif{font-family:'Playfair Display',serif}
+  [dir=rtl] body{font-family:'Cairo',sans-serif}
+  @media print{.no-print{display:none!important}}
+</style>
 </head>
-<body class="antialiased">
-
+<body class="text-stone-900">
 <script>
-// === إعدادات التعديل السريع أمام الزبون (10 ثوانٍ) ===
-const CONFIG = {
-  nom: "Riad Dar Souss",
-  ville: "Tiznit",
-  region: "SUD MAROCAIN",
-  whatsapp: "212600044893",
-  adresse: "Avenue Hassan II / Médina Historique, 85000 Tiznit"
-};
-const params = new URLSearchParams(window.location.search);
-if (params.get('nom')) CONFIG.nom = params.get('nom');
-if (params.get('ville')) CONFIG.ville = params.get('ville');
-if (params.get('wa')) CONFIG.whatsapp = params.get('wa').replace(/\D/g, '');
+const CFG={nom:"Riad Dar Souss",ville:"Tiznit",reg:"SUD MAROCAIN",wa:"212600044893",adr:"Médina Historique, 85000 Tiznit"};
+const q=new URLSearchParams(location.search);
+if(q.get('nom'))CFG.nom=q.get('nom');
+if(q.get('ville'))CFG.ville=q.get('ville');
+if(q.get('wa'))CFG.wa=q.get('wa').replace(/\D/g,'');
 </script>
 
-<!-- واجهة بطاقة QR الاحترافية (?card=1) -->
-<div id="qr-card-view" class="hidden min-h-screen flex flex-col items-center justify-center p-4 bg-stone-100">
-  <div class="bg-white border-2 border-amber-700/30 rounded-3xl shadow-xl max-w-sm w-full p-6 text-center">
-    <span class="inline-block bg-emerald-950 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-3">RÉSERVATION DIRECTE • 0% COMMISSION</span>
-    <h2 id="card-hotel-name" class="font-serif-title text-2xl font-bold text-stone-900">Riad Dar Souss</h2>
-    <p id="card-hotel-city" class="text-xs font-semibold tracking-widest text-amber-700 uppercase mt-1">TIZNIT • MAROC</p>
-    <div class="my-5 p-3 bg-stone-50 rounded-2xl border border-stone-200 inline-block">
-      <img id="card-qr-img" src="" alt="QR Code" class="w-48 h-48 mx-auto rounded-lg">
-    </div>
-    <p id="card-hotel-phone" class="text-sm font-bold text-stone-800" dir="ltr">+212 600 044 893</p>
-    <p id="card-hotel-addr" class="text-xs text-stone-500 mt-1">Médina Historique, Tiznit</p>
-    <p class="text-xs text-emerald-800 font-medium mt-3 bg-emerald-50 py-2 px-3 rounded-xl">Scannez pour réserver en direct (-15% vs Booking) • امسح الرمز للحجز المباشر</p>
+<div id="qrView" class="hidden min-h-screen flex items-center justify-center p-4 bg-stone-100">
+  <div class="bg-white border-2 border-amber-600/30 rounded-3xl shadow-xl max-w-sm w-full p-6 text-center">
+    <span class="bg-emerald-950 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full">0% COMMISSION • DIRECT</span>
+    <h2 id="cNom" class="serif text-3xl font-bold mt-3"></h2>
+    <p id="cVil" class="text-xs font-bold tracking-widest text-amber-700 mt-1"></p>
+    <div id="qrBox" class="my-4 p-3 bg-stone-50 rounded-2xl border inline-block"></div>
+    <p id="cTel" class="text-sm font-bold" dir="ltr"></p>
+    <p id="cAdr" class="text-xs text-stone-500 mt-1"></p>
     <div class="no-print flex gap-2 mt-5">
-      <button onclick="window.print()" class="flex-1 bg-emerald-950 text-white text-xs font-bold py-3 rounded-xl hover:bg-emerald-900">🖨 Imprimer / PDF</button>
-      <button onclick="toggleCard(false)" class="flex-1 bg-stone-200 text-stone-800 text-xs font-bold py-3 rounded-xl hover:bg-stone-300">← Retour</button>
+      <button onclick="print()" class="flex-1 bg-emerald-950 text-white text-xs font-bold py-3 rounded-xl">🖨 PDF / Imprimer</button>
+      <button onclick="showQR(0)" class="flex-1 bg-stone-200 text-xs font-bold py-3 rounded-xl">← Retour</button>
     </div>
-    <div class="mt-4 pt-3 border-t border-stone-100 text-[10px] text-stone-400">
-      TiqaPro Digital Agency • المعقول ديجيتال | tiqapro.com
-    </div>
+    <p class="mt-4 pt-3 border-t text-[10px] text-stone-400">TiqaPro Digital Agency • tiqapro.com | contact@tiqapro.com</p>
   </div>
 </div>
 
-<!-- الموقع الرئيسي -->
-<div id="main-site">
-  <div class="bg-emerald-950 text-white text-xs py-2 px-4 text-center">
-    <span class="bg-amber-500 text-emerald-950 font-bold px-2 py-0.5 rounded-full mr-1">DÉMO LIVE</span>
-    Plateforme Hôtelière Interactive par <strong>TiqaPro Digital Agency</strong> • 0% Commission
+<div id="siteView">
+  <div class="bg-emerald-950 text-white text-xs py-2 px-3 text-center">
+    <span class="bg-amber-500 text-emerald-950 font-bold px-2 py-0.5 rounded-full">DÉMO</span> TiqaPro Digital Agency • 0% Commission
   </div>
-
-  <header class="bg-white/90 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+  <header class="bg-white border-b sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div>
-        <h1 id="header-hotel-name" class="font-serif-title text-xl font-bold text-stone-900">Riad Dar Souss</h1>
-        <p id="header-hotel-city" class="text-[11px] font-bold tracking-widest text-amber-700 uppercase">TIZNIT • SUD MAROCAIN</p>
+        <h1 id="hNom" class="serif text-2xl font-bold text-stone-900"></h1>
+        <p id="hVil" class="text-[11px] font-bold tracking-widest text-amber-700"></p>
       </div>
       <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-full text-xs font-bold">
-        <button onclick="setLang('fr')" class="lang-btn px-2.5 py-1 rounded-full bg-emerald-950 text-white" data-l="fr">FR</button>
-        <button onclick="setLang('en')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="en">EN</button>
-        <button onclick="setLang('de')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="de">DE</button>
-        <button onclick="setLang('es')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="es">ES</button>
-        <button onclick="setLang('ar')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="ar">عربي</button>
-        <button onclick="toggleCard(true)" class="px-2.5 py-1 rounded-full bg-amber-600 text-white ml-1">QR 📲</button>
+        <button onclick="lang('fr')" class="lb px-2.5 py-1 rounded-full bg-emerald-950 text-white" data-l="fr">FR</button>
+        <button onclick="lang('en')" class="lb px-2.5 py-1 rounded-full" data-l="en">EN</button>
+        <button onclick="lang('de')" class="lb px-2.5 py-1 rounded-full" data-l="de">DE</button>
+        <button onclick="lang('es')" class="lb px-2.5 py-1 rounded-full" data-l="es">ES</button>
+        <button onclick="lang('ar')" class="lb px-2.5 py-1 rounded-full" data-l="ar">عربي</button>
+        <button onclick="showQR(1)" class="px-2.5 py-1 rounded-full bg-amber-600 text-white ml-1">QR 📲</button>
       </div>
     </div>
   </header>
 
-  <section class="relative bg-stone-900 text-white py-16 px-4 text-center overflow-hidden">
-    <img id="hero-bg-img" alt="Riad" class="absolute inset-0 w-full h-full object-cover opacity-35">
-    
-    <div class="relative max-w-2xl mx-auto">
-      <p id="t-badge" class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2">HOSPITALITÉ AUTHENTIQUE</p>
-      <h2 id="t-hero-title" class="font-serif-title text-3xl sm:text-4xl font-bold leading-tight mb-4">L'Élégance Marocaine, Réservée en Direct</h2>
-      <p id="t-hero-sub" class="text-stone-200 text-sm sm:text-base mb-6">Profitez du meilleur tarif garanti (-15% vs Booking.com) sans commission d'intermédiaire.</p>
-      <a href="#booking-box" id="t-cta" class="inline-block bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-sm px-6 py-3.5 rounded-full shadow-lg transition">Simuler & Réserver (-15% Direct)</a>
-    </div>
-  </section> 
-    <!-- محرك الحساب والحجز المباشر -->
-  <section id="booking-box" class="max-w-3xl mx-auto px-4 -mt-8 relative z-20">
-    <div class="bg-white rounded-3xl shadow-xl border border-stone-200 p-6">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label id="t-room-lbl" class="block text-xs font-bold text-stone-600 mb-1">Suite / Chambre</label>
-          <select id="room-select" onchange="calcStay()" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm font-semibold bg-stone-50">
-            <option value="280">Chambre Patio — 280 MAD / nuit</option>
-            <option value="420">Suite Royale — 420 MAD / nuit</option>
-            <option value="550">Suite Terrasse — 550 MAD / nuit</option>
+  <section class="bg-gradient-to-br from-emerald-950 via-stone-900 to-amber-950 text-white py-14 px-4 text-center">
+    <p id="t1" class="text-amber-400 text-xs font-bold tracking-widest mb-2">HOSPITALITÉ AUTHENTIQUE</p>
+    <h2 id="t2" class="serif text-3xl sm:text-4xl font-bold mb-3">L'Élégance Marocaine en Direct</h2>
+    <p id="t3" class="text-stone-200 text-sm max-w-xl mx-auto mb-6">Meilleur tarif garanti (-15% vs Booking) sans commission.</p>
+    <a href="#book" id="t4" class="inline-block bg-amber-500 text-emerald-950 font-bold text-sm px-6 py-3 rounded-full shadow-lg">Simuler & Réserver (-15%)</a>
+  </section>
+
+  <section id="book" class="max-w-3xl mx-auto px-4 -mt-7">
+    <div class="bg-white rounded-3xl shadow-xl border p-5">
+      <div class="grid sm:grid-cols-3 gap-3">
+        <div><label id="t5" class="block text-xs font-bold mb-1">Chambre</label>
+          <select id="rm" onchange="calc()" class="w-full border rounded-xl p-2.5 text-sm font-semibold bg-stone-50">
+            <option value="280">Chambre Patio — 280 MAD</option>
+            <option value="420">Suite Royale — 420 MAD</option>
+            <option value="550">Suite Terrasse — 550 MAD</option>
           </select>
         </div>
-        <div>
-          <label id="t-nights-lbl" class="block text-xs font-bold text-stone-600 mb-1">Nombre de nuits</label>
-          <input id="nights-input" type="number" min="1" max="30" value="2" oninput="calcStay()" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm font-semibold bg-stone-50">
+        <div><label id="t6" class="block text-xs font-bold mb-1">Nuits</label>
+          <input id="nt" type="number" min="1" value="2" oninput="calc()" class="w-full border rounded-xl p-2.5 text-sm font-semibold bg-stone-50">
         </div>
-        <div>
-          <label id="t-date-lbl" class="block text-xs font-bold text-stone-600 mb-1">Date d'arrivée</label>
-          <input id="checkin-input" type="date" class="w-full border border-stone-300 rounded-xl p-2.5 text-sm font-semibold bg-stone-50">
+        <div><label id="t7" class="block text-xs font-bold mb-1">Arrivée</label>
+          <input id="dt" type="date" class="w-full border rounded-xl p-2.5 text-sm font-semibold bg-stone-50">
         </div>
       </div>
-
-      <div class="mt-5 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
         <div>
-          <p id="total-display" class="text-lg font-extrabold text-emerald-950">2 nuits • Total Direct : 560 MAD</p>
-          <p id="save-display" class="text-xs font-bold text-amber-700">Vous économisez 99 MAD vs Booking (-15%)</p>
+          <p id="tot" class="text-base font-extrabold text-emerald-950"></p>
+          <p id="sav" class="text-xs font-bold text-amber-700"></p>
         </div>
-        <button onclick="sendWhatsApp()" id="t-book-btn" class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition">
-          💬 Réserver sur WhatsApp
-        </button>
+        <button onclick="waSend()" id="t8" class="w-full sm:w-auto bg-emerald-700 text-white font-bold text-sm px-5 py-3 rounded-xl">💬 WhatsApp Direct</button>
       </div>
     </div>
   </section>
 
-  <!-- الغرف -->
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <h3 id="t-rooms-title" class="font-serif-title text-2xl font-bold text-center mb-8">Chambres & Suites</h3>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 p-5">
-        <span class="text-xs font-bold text-amber-700">280 MAD / nuit</span>
-        <h4 class="font-serif-title text-lg font-bold mt-1">Chambre Patio</h4>
-        <p class="text-xs text-stone-600 mt-2">Vue apaisante sur le patio, Wi-Fi fibre, climatisation et petit-déjeuner inclus.</p>
-      </div>
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 p-5">
-        <span class="text-xs font-bold text-amber-700">420 MAD / nuit</span>
-        <h4 class="font-serif-title text-lg font-bold mt-1">Suite Royale</h4>
-        <p class="text-xs text-stone-600 mt-2">Salon privé traditionnel, literie King-Size et décoration artisanale authentique.</p>
-      </div>
-      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 p-5">
-        <span class="text-xs font-bold text-amber-700">550 MAD / nuit</span>
-        <h4 class="font-serif-title text-lg font-bold mt-1">Suite Terrasse</h4>
-        <p class="text-xs text-stone-600 mt-2">Accès terrasse panoramique, idéale pour familles jusqu'à 4 personnes.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- الفوتر وتوقيع الوكالة الإلزامي -->
-  <footer class="bg-stone-950 text-stone-300 py-8 px-4 text-center text-xs">
-    <p id="footer-hotel-name" class="text-white font-bold text-sm">Riad Dar Souss • Tiznit</p>
-    <p id="footer-hotel-addr" class="text-stone-400 mt-1">Médina Historique, 85000 Tiznit, Maroc</p>
-    <div class="mt-5 pt-4 border-t border-stone-800 text-stone-400">
-      Conception & SEO par <strong class="text-amber-400">TiqaPro Digital Agency (المعقول ديجيتال)</strong><br>
-      🌐 <a href="https://tiqapro.com" class="underline hover:text-white">tiqapro.com</a> • 📩 contact@tiqapro.com • 📱 +212 600 044 893
+  <footer class="bg-stone-950 text-stone-300 py-8 px-4 mt-12 text-center text-xs">
+    <p id="fNom" class="text-white font-bold text-sm"></p>
+    <p id="fAdr" class="text-stone-400 mt-1"></p>
+    <div class="mt-4 pt-4 border-t border-stone-800 text-stone-400">
+      TiqaPro Digital Agency (المعقول ديجيتال) • tiqapro.com • contact@tiqapro.com • +212 600 044 893
     </div>
   </footer>
 </div>
 
+<script src="https://cloudflare.com"></script>
 <script>
-const I18N = {
-  fr: { dir: "ltr", badge: "HOSPITALITÉ AUTHENTIQUE", title: "L'Élégance Marocaine, Réservée en Direct", sub: "Profitez du meilleur tarif garanti (-15% vs Booking.com) sans commission.", cta: "Simuler & Réserver (-15% Direct)", room: "Suite / Chambre", nights: "Nombre de nuits", date: "Date d'arrivée", book: "💬 Réserver sur WhatsApp", roomsTitle: "Chambres & Suites" },
-  en: { dir: "ltr", badge: "AUTHENTIC HOSPITALITY", title: "Moroccan Elegance, Booked Direct", sub: "Enjoy our best guaranteed rate (-15% vs Booking.com) with 0% commission.", cta: "Simulate & Book (-15% Direct)", room: "Room / Suite", nights: "Nights", date: "Check-in Date", book: "💬 Book via WhatsApp", roomsTitle: "Rooms & Suites" },
+const L={
+  fr:{d:"ltr",t1:"HOSPITALITÉ AUTHENTIQUE",t2:"L'Élégance Marocaine en Direct",t3:"Meilleur tarif garanti (-15% vs Booking) sans commission.",t4:"Simuler & Réserver (-15%)",t5:"Chambre",t6:"Nuits",t7:"Arrivée",t8:"💬 WhatsApp Direct"},
+  en:{d:"ltr",t1:"AUTHENTIC HOSPITALITY",t2:"Moroccan Elegance Booked Direct",t3:"Best guaranteed rate (-15% vs Booking) with 0% commission.",t4:"Simulate & Book (-15%)",t5:"Room",t6:"Nights",t7:"Check-in",t8:"💬 Direct WhatsApp"},
+  de:{d:"ltr",t1:"AUTHENTISCHE GASTFREUNDSCHAFT",t2:"Marokkanische Eleganz Direkt",t3:"Bester Preis (-15% vs Booking) ohne Provision.",t4:"Berechnen & Buchen",t5:"Zimmer",t6:"Nächte",t7:"Anreise",t8:"💬 Direkt WhatsApp"},
+  es:{d:"ltr",t1:"HOSPITALIDAD AUTÉNTICA",t2:"Elegancia Marroquí Directa",t3:"Mejor tarifa (-15% vs Booking) sin comisiones.",t4:"Simular y Reservar",t5:"Habitación",t6:"Noches",t7:"Llegada",t8:"💬 WhatsApp Directo"},
+  ar:{d:"rtl",t1:"ضيافة مغربية أصيلة",t2:"أصالة الضيافة المغربية، احجز مباشرة",t3:"خصم 15% مقارنة بمنصات الحجز بدون أي عمولة.",t4:"احسب التكلفة واحجز (-15%)",t5:"الغرفة",t6:"الليالي",t7:"الوصول",t8:"💬 حجز مباشر عبر واتساب"}
+};
+function init(){
+  document.getElementById('pt').textContent=CFG.nom+' • '+CFG.ville;
+  ['hNom','cNom'].forEach(i=>document.getElementById(i).textContent=CFG.nom);
+  document.getElementById('hVil').textContent=CFG.ville.toUpperCase()+' • '+CFG.reg;
+  document.getElementById('cVil').textContent=CFG.ville.toUpperCase()+' • MAROC';
+  document.getElementById('cTel').textContent='+'+CFG.wa;
+  ['cAdr','fAdr'].forEach(i=>document.getElementById(i).textContent=CFG.adr);
+  document.getElementById('fNom').textContent=CFG.nom+' • '+CFG.ville;
+  const u=location.origin+location.pathname+location.search.replace(/([?&])card=1(&?)/,'$1').replace(/[?&]$/,'');
+  new QRCode(document.getElementById('qrBox'),{text:u,width:180,height:180});
+}
+function lang(k){
+  const x=L[k]||L.fr;document.documentElement.lang=k;document.documentElement.dir=x.d;
+  ['t1','t2','t3','t4','t5','t6','t7','t8'].forEach(i=>document.getElementById(i).textContent=x[i]);
+  document.querySelectorAll('.lb').forEach(b=>b.className=b.dataset.l===k?'lb px-2.5 py-1 rounded-full bg-emerald-950 text-white':'lb px-2.5 py-1 rounded-full');
+}
+function calc(){
+  const r=+document.getElementById('rm').value,n=Math.max(1,+document.getElementById('nt').value||1),t=r*n,s=Math.round(t/.85-t);
+  document.getElementById('tot').textContent=n+' nuits • Total : '+t+' MAD';
+  document.getElementById('sav').textContent='Économie : '+s+' MAD (-15% vs Booking)';
+}
+function waSend(){
+  const r=document.getElementById('rm').selectedOptions[0].text,n=document.getElementById('nt').value||1,d=document.getElementById('dt').value||'Prochainement',t=document.getElementById('tot').textContent;
+  const m='Bonjour '+CFG.nom+', réservation directe :\n- '+r+'\n- '+n+' nuit(s)\n- Arrivée : '+d+'\n- '+t;
+  location.href = ['https:', '', 'wa.me', CFG.wa + '?text=' + encodeURIComponent(m)].join('/');
+
+function showQR(s){
+  document.getElementById('qrView').classList.toggle('hidden',!s);
+  document.getElementById('siteView').classList.toggle('hidden',!!s);
+}
+init();calc();if(q.get('card')==='1')showQR(1);
+</script>
+</body>
+</html>
+a WhatsApp", roomsTitle: "Rooms & Suites" },
   de: { dir: "ltr", badge: "AUTHENTISCHE GASTFREUNDSCHAFT", title: "Marokkanische Eleganz Direkt Buchen", sub: "Bester garantierter Preis (-15% vs Booking.com) ohne Vermittlungsgebühr.", cta: "Berechnen & Buchen (-15%)", room: "Zimmer / Suite", nights: "Nächte", date: "Anreise", book: "💬 Per WhatsApp Buchen", roomsTitle: "Zimmer & Suiten" },
   es: { dir: "ltr", badge: "HOSPITALIDAD AUTÉNTICA", title: "Elegancia Marroquí, Reserva Directa", sub: "Mejor tarifa garantizada (-15% vs Booking.com) sin comisiones.", cta: "Simular y Reservar (-15%)", room: "Habitación / Suite", nights: "Noches", date: "Llegada", book: "💬 Reservar por WhatsApp", roomsTitle: "Habitaciones y Suites" },
   ar: { dir: "rtl", badge: "ضيافة مغربية أصيلة", title: "أصالة الضيافة المغربية، احجز مباشرة بأفضل سعر", sub: "استفد من خصم 15% مقارنة بمنصات الحجز بدون أي عمولة وساطة.", cta: "احسب التكلفة واحجز مباشرة (-15%)", room: "الغرفة أو الجناح", nights: "عدد الليالي", date: "تاريخ الوصول", book: "💬 تأكيد الحجز عبر واتساب", roomsTitle: "الغرف والأجنحة" }
