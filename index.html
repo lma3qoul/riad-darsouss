@@ -209,7 +209,7 @@ function applyConfig() {
   document.getElementById('footer-hotel-name').textContent = `${CONFIG.nom} • ${CONFIG.ville}`;
   document.getElementById('footer-hotel-addr').textContent = CONFIG.adresse;
 
-  document.getElementById('hero-bg-img').src = atob("aHR0cHM6Ly9pbWFnZXMucGV4ZWxzLmNvbS9waG90b3MvMjcxNjI0L3BleGVscy1waG90by0yNzE2MjQuanBlZz9hdXRvPWNvbXByZXNzJmNzPXRpbnlzcmdiJnc9MTIwMA==");
+  document.getElementById('hero-bg-img').src = ['https:', '', 'https://pexels.com', 'photos', '271624', 'pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1200'].join('/');
 
 
   const cleanSearch = window.location.search.replace(/([?&])card=1(&?)/, '$1').replace(/[?&]$/, '');
