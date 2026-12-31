@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riad Dar Souss • Tiznit | Maison d'Hôtes & Boutique Hôtel</title>
+<meta name="description" content="Riad Dar Souss à Tiznit - Boutique Hôtel de charme au cœur du Sud Marocain. Réservation directe sans commission au meilleur tarif garanti.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg-ivory: #FAF7F2;
+    --bg-sand: #F2ECE1;
+    --deep-olive: #1A2E26;
+    --terracotta: #B85D3B;
+    --gold-muted: #C59B5F;
+    --text-dark: #1E2421;
+    --text-muted: #5C6660;
+    --white: #FFFFFF;
+    --border-soft: rgba(26, 46, 38, 0.12);
+    --shadow-luxury: 0 20px 50px rgba(26, 46, 38, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body.rtl {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  body.rtl h1, body.rtl h2, body.rtl h3, body.rtl .serif {
+    font-family: 'Cairo', sans-serif;
+    letter-spacing: 0;
+  }
+
+  /* Top Demo & Direct Benefit Bar */
+  .top-ribbon {
+    background: var(--deep-olive);
+    color: var(--bg-ivory);
+    font-size: 0.8rem;
+    padding: 8px 16px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(197, 155, 95, 0.3);
+  }
+
+  .top-ribbon span.badge {
+    background: var(--gold-muted);
+    color: var(--deep-olive);
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+  }
+
+  /* Navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--deep-olive);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+
+  .lang-switcher {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-sand);
+    padding: 4px;
+    border-radius: 30px;
+    border: 1px solid var(--border-soft);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--deep-olive);
+    color: var(--white);
+  }
+
+  /* Cinematic Ken Burns Hero Slider */
+  .hero {
+    position: relative;
+    height: 84vh;
+    min-height: 540px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .slides-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+  }
+
+  .slide-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1);
+    animation: kenBurns 16s ease-in-out infinite alternate;
+  }
+
+  /* Artistic SVG-enhanced photographic architectural scenes (Zero external dependency risk + instant crisp loading) */
+  .scene-1 {
+    background: radial-gradient(circle at 70% 30%, rgba(197, 155, 95, 0.35), transparent 55%),
+                linear-gradient(135deg, #1A2E26 0%, #2D4A3E 45%, #8C472B 100%);
+  }
+  .scene-2 {
+    background: radial-gradient(circle at 30% 40%, rgba(184, 93, 59, 0.4), transparent 60%),
+                linear-gradient(160deg, #2C1E18 0%, #5E3A28 50%, #1A2E26 100%);
+  }
+  .scene-3 {
+    background: radial-gradient(circle at 50% 25%, rgba(235, 196, 132, 0.38), transparent 55%),
+                linear-gradient(145deg, #162620 0%, #3A5A4C 55%, #A66E38 100%);
+  }
+
+  @keyframes kenBurns {
+    0% {
+      transform: scale(1) translate(0, 0);
+    }
+    100% {
+      transform: scale(1.14) translate(-1.5%, -1.5%);
+    }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(16, 28, 23, 0.45), rgba(16, 28, 23, 0.72));
+    z-index: 2;
+  }
+
+  /* Decorative Moroccan Arch Frame */
+  .arch-pattern {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(197, 155, 95, 0.35);
+    border-radius: 180px 180px 12px 12px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 820px;
+    padding: 0 24px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    color: var(--gold-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+    line-height: 1.12;
+    margin-bottom: 18px;
+    color: #FAF7F2;
+  }
+
+  .hero-desc {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    color: rgba(250, 247, 242, 0.9);
+    max-width: 640px;
+    margin: 0 auto 30px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold-muted);
+    color: var(--deep-olive);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 10px 25px rgba(197, 155, 95, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(197, 155, 95, 0.5);
+  }
+
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+  }
+
+  .btn-outline:hover {
+    background: var(--white);
+    color: var(--deep-olive);
+  }
+
+  .slider-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 32px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .dot.active {
+    background: var(--gold-muted);
+    width: 48px;
+  }
+
+  /* Section Styling */
+  section {
+    padding: 76px 6%;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+  }
+
+  .section-tag {
+    color: var(--terracotta);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    color: var(--deep-olive);
+    margin-bottom: 12px;
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* Interactive Direct Booking & Commission Savings Engine */
+  .booking-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--shadow-luxury);
+    border: 1px solid var(--border-soft);
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    align-items: end;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--deep-olive);
+    margin-bottom: 6px;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-ivory);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+  }
+
+  .savings-banner {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #1A2E26, #264237);
+    color: var(--white);
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .savings-highlight {
+    color: var(--gold-muted);
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+
+  /* Suites & Rooms Grid */
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .room-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 12px 30px rgba(26, 46, 38, 0.05);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .room-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-luxury);
+  }
+
+  .room-visual {
+    height: 210px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .room-visual-1 { background: linear-gradient(135deg, #2D4A3E, #C59B5F); }
+  .room-visual-2 { background: linear-gradient(135deg, #7A3E26, #D49A6A); }
+  .room-visual-3 { background: linear-gradient(135deg, #1A2E26, #4C6B5D); }
+
+  .room-price-tag {
+    background: rgba(26, 46, 38, 0.88);
+    backdrop-filter: blur(6px);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--gold-muted);
+  }
+
+  .room-body {
+    padding: 24px;
+  }
+
+  .room-title {
+    font-size: 1.55rem;
+    color: var(--deep-olive);
+    margin-bottom: 8px;
+  }
+
+  .room-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+
+  .room-perks {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .perk {
+    background: var(--bg-sand);
+    color: var(--deep-olive);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* Tiznit Experiences */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+  }
+
+  .exp-card {
+    background: var(--bg-sand);
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid var(--border-soft);
+  }
+
+  .exp-icon {
+    font-size: 1.9rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .exp-title {
+    font-size: 1.35rem;
+    color: var(--deep-olive);
+    margin-bottom: 6px;
+  }
+
+  /* Modal for Safe Demo Reservation */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 28, 23, 0.75);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--white);
+    max-width: 480px;
+    width: 100%;
+    border-radius: 22px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .modal-summary {
+    background: var(--bg-ivory);
+    padding: 16px;
+    border-radius: 14px;
+    margin: 16px 0;
+    font-size: 0.92rem;
+    border: 1px dashed var(--gold-muted);
+    text-align: start;
+  }
+
+  /* Footer with Official TiqaPro Agency Signature */
+  footer {
+    background: var(--deep-olive);
+    color: rgba(250, 247, 242, 0.85);
+    padding: 50px 6% 30px;
+    text-align: center;
+  }
+
+  .footer-hotel {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    color: var(--gold-muted);
+    margin-bottom: 8px;
+  }
+
+  .agency-signature {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(197, 155, 95, 0.25);
+    font-size: 0.88rem;
+  }
+
+  .agency-signature a {
+    color: var(--gold-muted);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .agency-signature a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Demo Notice -->
+  <div class="top-ribbon">
+    <span class="badge">Maquette Exclusive</span>
+    <span id="ribbonText">Démonstration Hôtelière Interactive conçue par TiqaPro Digital Agency • Réservation Directe 0% Commission</span>
+  </div>
+
+  <!-- Navigation & 5-Language Switcher -->
+  <header>
+    <div class="brand">
+      <span class="brand-title">Riad Dar Souss</span>
+      <span class="brand-sub" id="brandLocation">Tiznit • Sud Marocain</span>
+    </div>
+
+    <div class="lang-switcher" role="group" aria-label="Language Switcher">
+      <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" onclick="setLang('ar')">عربي</button>
+    </div>
+  </header>
+
+  <!-- Cinematic Ken Burns Hero -->
+  <div class="hero">
+    <div class="slides-container">
+      <div class="slide active"><div class="slide-bg scene-1"></div></div>
+      <div class="slide"><div class="slide-bg scene-2"></div></div>
+      <div class="slide"><div class="slide-bg scene-3"></div></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="arch-pattern"></div>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow" id="heroEyebrow">HOSPITALITÉ AUTHENTIQUE À TIZNIT</span>
+      <h1 class="hero-title" id="heroTitle">L'Élégance du Sud Marocain, Réservée en Direct</h1>
+      <p class="hero-desc" id="heroDesc">À deux pas des remparts historiques et du souk des bijoutiers de Tiznit. Profitez du meilleur tarif garanti sans commission d'intermédiaire.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary" id="heroBtnBook">Simuler & Réserver (-15% Direct)</a>
+        <a href="#suites" class="btn-outline" id="heroBtnSuites">Découvrir nos Suites</a>
+      </div>
+    </div>
+
+    <div class="slider-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+
+  <!-- Direct Booking & Commission Savings Engine -->
+  <section id="booking" style="padding-top: 0;">
+    <div class="booking-card">
+      <div class="booking-grid">
+        <div class="form-group">
+          <label id="lblCheckIn">Arrivée</label>
+          <input type="date" id="checkIn">
+        </div>
+        <div class="form-group">
+          <label id="lblCheckOut">Départ</label>
+          <input type="date" id="checkOut">
+        </div>
+        <div class="form-group">
+          <label id="lblRoomType">Suite / Chambre</label>
+          <select id="roomSelect" onchange="calculateStay()">
+            <option value="280">Chambre Patio — 280 MAD / nuit</option>
+            <option value="420">Suite Tiznit Royal — 420 MAD / nuit</option>
+            <option value="550">Suite Familiale Terrasse — 550 MAD / nuit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button class="btn-primary" style="width:100%;" onclick="openDemoModal()" id="btnSimulate">Vérifier & Réserver</button>
+        </div>
+      </div>
+
+      <div class="savings-banner">
+        <div>
+          <strong id="staySummaryText">Séjour estimé : 2 nuits • Total Direct : 560 MAD</strong>
+          <div style="font-size:0.82rem; opacity:0.85;" id="staySubText">Petit-déjeuner marocain traditionnel inclus</div>
+        </div>
+        <div class="savings-highlight" id="savingsBadge">Vous économisez 99 MAD vs Booking.com (-15%)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Suites & Rooms -->
+  <section id="suites">
+    <div class="section-header">
+      <span class="section-tag" id="suitesTag">NOS HÉBERGEMENTS</span>
+      <h2 class="section-title" id="suitesTitle">Chambres & Suites de Charme</h2>
+      <p class="section-subtitle" id="suitesSub">Architecture traditionnelle en tadelakt, calme absolu et confort moderne pour voyageurs et familles.</p>
+    </div>
+
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-visual room-visual-1">
+          <span class="room-price-tag">280 MAD / nuit</span>
+        </div>
+        <div class="room-body">
+          <h3 class="room-title" id="r1Title">Chambre Patio</h3>
+          <p class="room-desc" id="r1Desc">Vue apaisante sur le patio arboré et sa fontaine en zellige. Idéale pour une escale reposante à Tiznit.</p>
+          <div class="room-perks">
+            <span class="perk">Wi-Fi Fibre</span>
+            <span class="perk">Climatisation</span>
+            <span class="perk">Petit-déjeuner</span>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="selectAndBook('280')" id="r1Btn">Choisir cette chambre</button>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-visual room-visual-2">
+          <span class="room-price-tag">420 MAD / nuit</span>
+        </div>
+        <div class="room-body">
+          <h3 class="room-title" id="r2Title">Suite Tiznit Royal</h3>
+          <p class="room-desc" id="r2Desc">Espace généreux avec salon marocain privé, literie king-size et décoration artisanale en argent ciselé.</p>
+          <div class="room-perks">
+            <span class="perk">King Size</span>
+            <span class="perk">Salon Privé</span>
+            <span class="perk">Thé d'accueil</span>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="selectAndBook('420')" id="r2Btn">Choisir cette suite</button>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-visual room-visual-3">
+          <span class="room-price-tag">550 MAD / nuit</span>
+        </div>
+        <div class="room-body">
+          <h3 class="room-title" id="r3Title">Suite Familiale Terrasse</h3>
+          <p class="room-desc" id="r3Desc">Accès direct à la terrasse panoramique sur les remparts de Tiznit. Parfaite pour les familles (jusqu'à 4 personnes).</p>
+          <div class="room-perks">
+            <span class="perk">Terrasse Vue</span>
+            <span class="perk">4 Personnes</span>
+            <span class="perk">Parking Sécurisé</span>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="selectAndBook('550')" id="r3Btn">Choisir cette suite</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiznit Local Experiences -->
+  <section id="experiences" style="background: var(--white); border-radius: 28px; border: 1px solid var(--border-soft);">
+    <div class="section-header">
+      <span class="section-tag" id="expTag">DÉCOUVRIR LA RÉGION</span>
+      <h2 class="section-title" id="expTitle">Tiznit & Ses Trésors</h2>
+      <p class="section-subtitle" id="expSub">Un point de départ stratégique entre océan Atlantique, oasis et montagnes de l'Anti-Atlas.</p>
+    </div>
+
+    <div class="exp-grid">
+      <div class="exp-card">
+        <span class="exp-icon">💍</span>
+        <h3 class="exp-title" id="e1Title">Souk des Bijoutiers</h3>
+        <p class="room-desc" id="e1Desc">À 3 minutes à pied : découvrez l'artisanat légendaire de l'argent berbère de Tiznit.</p>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🌊</span>
+        <h3 class="exp-title" id="e2Title">Plage d'Aglou & Mirleft</h3>
+        <p class="room-desc" id="e2Desc">À 15 minutes en voiture : falaises sauvages, grottes de pêcheurs et couchers de soleil sur l'Atlantique.</p>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">🏔️</span>
+        <h3 class="exp-title" id="e3Title">Vallée d'Ameln & Tafraout</h3>
+        <p class="room-desc" id="e3Desc">Excursion d'une journée au cœur des rochers de granit rose et des palmeraies de l'Anti-Atlas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safe Demo Modal -->
+  <div class="modal-backdrop" id="demoModal">
+    <div class="modal-box">
+      <span class="section-tag">DÉMONSTRATION TIQAPRO</span>
+      <h3 class="section-title" style="font-size:1.8rem;" id="modalHeading">Réservation Directe Prête</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted);" id="modalInfo">Dans la version finale de votre hôtel, ce bouton envoie automatiquement la demande complète sur le WhatsApp officiel de votre réception (0% de commission).</p>
+      <div class="modal-summary" id="modalDetails"></div>
+      <button class="btn-primary" style="width:100%;" onclick="closeDemoModal()" id="modalCloseBtn">Fermer l'aperçu</button>
+    </div>
+  </div>
+
+  <!-- Footer with Official TiqaPro Digital Agency Signature -->
+  <footer>
+    <div class="footer-hotel">Riad Dar Souss • Tiznit</div>
+    <p id="footerAddr">Avenue Hassan II / Médina Historique, 85000 Tiznit, Maroc</p>
+
+    <div class="agency-signature">
+      <div>Conception & Développement Web Hôtelier par <a href="https://tiqapro.com" target="_blank">TiqaPro Digital Agency</a> (المعقول ديجيتال)</div>
+      <div style="margin-top:6px;">
+        Email Officiel : <a href="mailto:contact@tiqapro.com" dir="ltr">contact@tiqapro.com</a> • 
+        Site Agence : <a href="https://tiqapro.com" target="_blank" dir="ltr">https://tiqapro.com</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Cinematic Slider Logic
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function goToSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  setInterval(() => {
+    goToSlide((currentSlide + 1) % slides.length);
+  }, 5500);
+
+  // Set default dates (Tomorrow + 2 nights)
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+  const after = new Date(today);
+  after.setDate(today.getDate() + 3);
+
+  document.getElementById('checkIn').value = tomorrow.toISOString().split('T')[0];
+  document.getElementById('checkOut').value = after.toISOString().split('T')[0];
+
+  document.getElementById('checkIn').addEventListener('change', calculateStay);
+  document.getElementById('checkOut').addEventListener('change', calculateStay);
+
+  // 5-Language Dictionary (FR, EN, DE, ES, AR)
+  const i18n = {
+    fr: {
+      dir: 'ltr',
+      ribbon: "Démonstration Hôtelière Interactive conçue par TiqaPro Digital Agency • Réservation Directe 0% Commission",
+      loc: "Tiznit • Sud Marocain",
+      eyebrow: "HOSPITALITÉ AUTHENTIQUE À TIZNIT",
+      heroTitle: "L'Élégance du Sud Marocain, Réservée en Direct",
+      heroDesc: "À deux pas des remparts historiques et du souk des bijoutiers de Tiznit. Profitez du meilleur tarif garanti sans commission d'intermédiaire.",
+      btnBook: "Simuler & Réserver (-15% Direct)",
+      btnSuites: "Découvrir nos Suites",
+      checkIn: "Arrivée",
+      checkOut: "Départ",
+      roomType: "Suite / Chambre",
+      simulate: "Vérifier & Réserver",
+      subText: "Petit-déjeuner marocain traditionnel inclus",
+      suitesTag: "NOS HÉBERGEMENTS",
+      suitesTitle: "Chambres & Suites de Charme",
+      suitesSub: "Architecture traditionnelle en tadelakt, calme absolu et confort moderne pour voyageurs et familles.",
+      r1Title: "Chambre Patio",
+      r1Desc: "Vue apaisante sur le patio arboré et sa fontaine en zellige. Idéale pour une escale reposante à Tiznit.",
+      r2Title: "Suite Tiznit Royal",
+      r2Desc: "Espace généreux avec salon marocain privé, literie king-size et décoration artisanale en argent ciselé.",
+      r3Title: "Suite Familiale Terrasse",
+      r3Desc: "Accès direct à la terrasse panoramique sur les remparts de Tiznit. Parfaite pour les familles (jusqu'à 4 personnes).",
+      chooseRoom: "Choisir cette offre",
+      expTag: "DÉCOUVRIR LA RÉGION",
+      expTitle: "Tiznit & Ses Trésors",
+      expSub: "Un point de départ stratégique entre océan Atlantique, oasis et montagnes de l'Anti-Atlas.",
+      e1Title: "Souk des Bijoutiers",
+      e1Desc: "À 3 minutes à pied : découvrez l'artisanat légendaire de l'argent berbère de Tiznit.",
+      e2Title: "Plage d'Aglou & Mirleft",
+      e2Desc: "À 15 minutes en voiture : falaises sauvages, grottes de pêcheurs et couchers de soleil sur l'Atlantique.",
+      e3Title: "Vallée d'Ameln & Tafraout",
+      e3Desc: "Excursion d'une journée au cœur des rochers de granit rose et des palmeraies de l'Anti-Atlas.",
+      nightsWord: "nuits",
+      totalWord: "Total Direct",
+      saveWord: "Vous économisez",
+      vsBooking: "vs Booking.com (-15%)"
+    },
+    en: {
+      dir: 'ltr',
+      ribbon: "Interactive Hotel Showcase by TiqaPro Digital Agency • Direct Booking 0% Commission",
+      loc: "Tiznit • Southern Morocco",
+      eyebrow: "AUTHENTIC HOSPITALITY IN TIZNIT",
+      heroTitle: "Southern Moroccan Elegance, Booked Direct",
+      heroDesc: "Steps away from the historic ramparts and silver souk of Tiznit. Enjoy our best guaranteed direct rate with zero middleman fees.",
+      btnBook: "Simulate & Book (-15% Direct)",
+      btnSuites: "Explore Our Suites",
+      checkIn: "Check-in",
+      checkOut: "Check-out",
+      roomType: "Suite / Room",
+      simulate: "Check & Reserve",
+      subText: "Traditional Moroccan breakfast included",
+      suitesTag: "ACCOMMODATION",
+      suitesTitle: "Charming Rooms & Suites",
+      suitesSub: "Traditional tadelakt craftsmanship, peaceful atmosphere, and modern comfort for travelers and families.",
+      r1Title: "Patio Room",
+      r1Desc: "Soothing view over the lush courtyard and zellige fountain. Ideal for a restful stopover in Tiznit.",
+      r2Title: "Tiznit Royal Suite",
+      r2Desc: "Spacious suite with private Moroccan lounge, king-size bedding, and handcrafted silver decor.",
+      r3Title: "Family Terrace Suite",
+      r3Desc: "Direct access to the panoramic rooftop overlooking Tiznit ramparts. Ideal for families up to 4 guests.",
+      chooseRoom: "Select this room",
+      expTag: "EXPLORE THE REGION",
+      expTitle: "Tiznit & Its Treasures",
+      expSub: "A strategic base between the Atlantic Ocean, desert oases, and Anti-Atlas mountains.",
+      e1Title: "Silver Jewelers Souk",
+      e1Desc: "3 minutes walk: discover the legendary Berber silver craftsmanship of Tiznit.",
+      e2Title: "Aglou Beach & Mirleft",
+      e2Desc: "15 minutes drive: wild cliffs, fishermen caves, and Atlantic sunsets.",
+      e3Title: "Ameln Valley & Tafraout",
+      e3Desc: "Day trip into the heart of pink granite boulders and Anti-Atlas palm groves.",
+      nightsWord: "nights",
+      totalWord: "Direct Total",
+      saveWord: "You save",
+      vsBooking: "vs Booking.com (-15%)"
+    },
+    de: {
+      dir: 'ltr',
+      ribbon: "Interaktive Hotel-Demo von TiqaPro Digital Agency • Direktbuchung 0% Provision",
+      loc: "Tiznit • Südmarokko",
+      eyebrow: "AUTHENTISCHE GASTFREUNDSCHAFT IN TIZNIT",
+      heroTitle: "Südmarokkanische Eleganz, Direkt Gebucht",
+      heroDesc: "Nur wenige Schritte von den historischen Stadtmauern und dem Silbersouk von Tiznit entfernt. Bester garantierter Direktpreis ohne Vermittlungsgebühren.",
+      btnBook: "Berechnen & Buchen (-15% Direkt)",
+      btnSuites: "Unsere Suiten entdecken",
+      checkIn: "Anreise",
+      checkOut: "Abreise",
+      roomType: "Suite / Zimmer",
+      simulate: "Prüfen & Reservieren",
+      subText: "Traditionelles marokkanisches Frühstück inklusive",
+      suitesTag: "UNTERKÜNFTE",
+      suitesTitle: "Charmante Zimmer & Suiten",
+      suitesSub: "Traditionelle Tadelakt-Architektur, absolute Ruhe und moderner Komfort für Reisende und Familien.",
+      r1Title: "Patio-Zimmer",
+      r1Desc: "Ruhiger Blick auf den begrünten Innenhof und den Zellige-Brunnen. Ideal für einen erholsamen Aufenthalt.",
+      r2Title: "Tiznit Royal Suite",
+      r2Desc: "Großzügige Suite mit privatem marokkanischem Salon, Kingsize-Bett und handgefertigter Silberdekoration.",
+      r3Title: "Familien-Terrassensuite",
+      r3Desc: "Direkter Zugang zur Panoramaterrasse mit Blick auf die Stadtmauern von Tiznit (für bis zu 4 Personen).",
+      chooseRoom: "Zimmer wählen",
+      expTag: "REGION ENTDECKEN",
+      expTitle: "Tiznit & Seine Schätze",
+      expSub: "Ein idealer Ausgangspunkt zwischen Atlantikküste, Oasen und dem Anti-Atlas-Gebirge.",
+      e1Title: "Silberschmiede-Souk",
+      e1Desc: "3 Gehminuten entfernt: Entdecken Sie die berühmte berberische Silberschmiedekunst.",
+      e2Title: "Strand von Aglou & Mirleft",
+      e2Desc: "15 Autominuten: Wilde Klippen, Fischerhöhlen und Sonnenuntergänge am Atlantik.",
+      e3Title: "Ameln-Tal & Tafraout",
+      e3Desc: "Tagesausflug inmitten roter Granitfelsen und Palmenhaine des Anti-Atlas.",
+      nightsWord: "Nächte",
+      totalWord: "Direktpreis",
+      saveWord: "Sie sparen",
+      vsBooking: "gegenüber Booking.com (-15%)"
+    },
+    es: {
+      dir: 'ltr',
+      ribbon: "Demostración Hotelera Interactiva por TiqaPro Digital Agency • Reserva Directa 0% Comisión",
+      loc: "Tiznit • Sur de Marruecos",
+      eyebrow: "HOSPITALIDAD AUTÉNTICA EN TIZNIT",
+      heroTitle: "La Elegancia del Sur Marroquí, Reserva Directa",
+      heroDesc: "A pasos de las murallas históricas y el zoco de plateros de Tiznit. Disfrute de la mejor tarifa directa garantizada sin comisiones.",
+      btnBook: "Simular y Reservar (-15% Directo)",
+      btnSuites: "Descubrir Suites",
+      checkIn: "Entrada",
+      checkOut: "Salida",
+      roomType: "Suite / Habitación",
+      simulate: "Comprobar y Reservar",
+      subText: "Desayuno marroquí tradicional incluido",
+      suitesTag: "ALOJAMIENTO",
+      suitesTitle: "Habitaciones y Suites con Encanto",
+      suitesSub: "Arquitectura tradicional en tadelakt, calma absoluta y confort moderno para viajeros y familias.",
+      r1Title: "Habitación Patio",
+      r1Desc: "Vista relajante al patio ajardinado y su fuente de zellige. Ideal para una estancia tranquila en Tiznit.",
+      r2Title: "Suite Tiznit Royal",
+      r2Desc: "Amplia suite con salón marroquí privado, cama king-size y decoración artesanal en plata.",
+      r3Title: "Suite Familiar Terraza",
+      r3Desc: "Acceso directo a la terraza panorámica sobre las murallas de Tiznit. Ideal para familias (hasta 4 personas).",
+      chooseRoom: "Elegir habitación",
+      expTag: "DESCUBRIR LA REGIÓN",
+      expTitle: "Tiznit y sus Tesoros",
+      expSub: "Un punto de partida estratégico entre el océano Atlántico, oasis y las montañas del Anti-Atlas.",
+      e1Title: "Zoco de los Plateros",
+      e1Desc: "A 3 minutos a pie: descubra la legendaria artesanía en plata bereber de Tiznit.",
+      e2Title: "Playa de Aglou y Mirleft",
+      e2Desc: "A 15 minutos en coche: acantilados salvajes, cuevas de pescadores y atardeceres atlánticos.",
+      e3Title: "Valle de Ameln y Tafraout",
+      e3Desc: "Excursión de un día entre rocas de granito rosa y palmerales del Anti-Atlas.",
+      nightsWord: "noches",
+      totalWord: "Total Directo",
+      saveWord: "Ahorras",
+      vsBooking: "vs Booking.com (-15%)"
+    },
+    ar: {
+      dir: 'rtl',
+      ribbon: "نموذج فندقي تفاعلي من تصميم وكالة TiqaPro Digital Agency • حجز مباشر بدون عمولة وسطاء",
+      loc: "تيزنيت • الجنوب المغربي",
+      eyebrow: "ضيافة مغربية أصيلة في قلب تيزنيت",
+      heroTitle: "أناقة الجنوب المغربي، بأفضل سعر حجز مباشر",
+      heroDesc: "على بُعد خطوات من الأسوار التاريخية وسوق الفضة العريق بتيزنيت. احجز مباشرة واستفد من أفضل سعر مضمون بدون عمولة منصات الحجز.",
+      btnBook: "احسب إقامتك واحجز (-15% مباشر)",
+      btnSuites: "اكتشف الأجنحة والغرف",
+      checkIn: "تاريخ الوصول",
+      checkOut: "تاريخ المغادرة",
+      roomType: "نوع الجناح / الغرفة",
+      simulate: "تأكيد ومحاكاة الحجز",
+      subText: "يشمل وجبة الإفطار المغربي التقليدي",
+      suitesTag: "الإقامة والراحة",
+      suitesTitle: "غرف وأجنحة فاخرة",
+      suitesSub: "تصميم معماري أصيل بالتادلاكت والزليج المغربي، هدوء تام وراحة عصرية للمسافرين والعائلات.",
+      r1Title: "غرفة الباتيو (الفناء)",
+      r1Desc: "إطلالة هادئة على الفناء الداخلي والنافورة المغربية التقليدية. مثالية لإقامة مريحة في تيزنيت.",
+      r2Title: "جناح تيزنيت الملكي",
+      r2Desc: "مساحة واسعة تضم صالوناً مغربياً خاصاً، سريراً كبيراً وديكوراً فنياً مستوحى من الفضة التزنيتية.",
+      r3Title: "الجناح العائلي بالتراس",
+      r3Desc: "مدخل مباشر إلى التراس البانورامي المطل على أسوار تيزنيت التاريخية. مثالي للعائلات (حتى 4 أفراد).",
+      chooseRoom: "اختر هذا الجناح",
+      expTag: "اكتشف المنطقة",
+      expTitle: "تيزنيت وكنوزها السياحية",
+      expSub: "نقطة انطلاق مثالية بين شواطئ المحيط الأطلسي، الواحات وجبال الأطلس الصغير.",
+      e1Title: "سوق صياغة الفضة",
+      e1Desc: "على بُعد 3 دقائق مشياً: اكتشف عراقة الصناعة التقليدية للفضة الأمازيغية في تيزنيت.",
+      e2Title: "شاطئ أكلو وميرلفت",
+      e2Desc: "15 دقيقة بالسيارة: منحدرات طبيعية ساحرة، مغارات الصيادين وغروب الشمس على الأطلسي.",
+      e3Title: "وادي أملن وتافراوت",
+      e3Desc: "رحلة يوم واحد في قلب صخور الغرانيت الوردي وواحات النخيل بالأطلس الصغير.",
+      nightsWord: "ليالٍ",
+      totalWord: "المجموع المباشر",
+      saveWord: "توفّر مباشرة",
+      vsBooking: "مقارنة بـ Booking.com (-15%)"
+    }
+  };
+
+  let currentLang = 'fr';
+
+  function setLang(lang) {
+    currentLang = lang;
+    const t = i18n[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    if (t.dir === 'rtl') {
+      document.body.classList.add('rtl');
+    } else {
+      document.body.classList.remove('rtl');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang === 'ar' ? 'عربي' : lang));
+    });
+
+    document.getElementById('ribbonText').textContent = t.ribbon;
+    document.getElementById('brandLocation').textContent = t.loc;
+    document.getElementById('heroEyebrow').textContent = t.eyebrow;
+    document.getElementById('heroTitle').textContent = t.heroTitle;
+    document.getElementById('heroDesc').textContent = t.heroDesc;
+    document.getElementById('heroBtnBook').textContent = t.btnBook;
+    document.getElementById('heroBtnSuites').textContent = t.btnSuites;
+    document.getElementById('lblCheckIn').textContent = t.checkIn;
+    document.getElementById('lblCheckOut').textContent = t.checkOut;
+    document.getElementById('lblRoomType').textContent = t.roomType;
+    document.getElementById('btnSimulate').textContent = t.simulate;
+    document.getElementById('staySubText').textContent = t.subText;
+    document.getElementById('suitesTag').textContent = t.suitesTag;
+    document.getElementById('suitesTitle').textContent = t.suitesTitle;
+    document.getElementById('suitesSub').textContent = t.suitesSub;
+    document.getElementById('r1Title').textContent = t.r1Title;
+    document.getElementById('r1Desc').textContent = t.r1Desc;
+    document.getElementById('r2Title').textContent = t.r2Title;
+    document.getElementById('r2Desc').textContent = t.r2Desc;
+    document.getElementById('r3Title').textContent = t.r3Title;
+    document.getElementById('r3Desc').textContent = t.r3Desc;
+    document.getElementById('r1Btn').textContent = t.chooseRoom;
+    document.getElementById('r2Btn').textContent = t.chooseRoom;
+    document.getElementById('r3Btn').textContent = t.chooseRoom;
+    document.getElementById('expTag').textContent = t.expTag;
+    document.getElementById('expTitle').textContent = t.expTitle;
+    document.getElementById('expSub').textContent = t.expSub;
+    document.getElementById('e1Title').textContent = t.e1Title;
+    document.getElementById('e1Desc').textContent = t.e1Desc;
+    document.getElementById('e2Title').textContent = t.e2Title;
+    document.getElementById('e2Desc').textContent = t.e2Desc;
+    document.getElementById('e3Title').textContent = t.e3Title;
+    document.getElementById('e3Desc').textContent = t.e3Desc;
+
+    calculateStay();
+  }
+
+  function calculateStay() {
+    const d1 = new Date(document.getElementById('checkIn').value);
+    const d2 = new Date(document.getElementById('checkOut').value);
+    const rate = parseInt(document.getElementById('roomSelect').value, 10);
+    let nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+    if (isNaN(nights) || nights < 1) nights = 1;
+
+    const total = nights * rate;
+    const saved = Math.round(total * 0.176); // ~15% OTA commission equivalent
+    const t = i18n[currentLang];
+
+    document.getElementById('staySummaryText').textContent = `${nights} ${t.nightsWord} • ${t.totalWord} : ${total} MAD`;
+    document.getElementById('savingsBadge').textContent = `${t.saveWord} ${saved} MAD ${t.vsBooking}`;
+    return { nights, total, saved };
+  }
+
+  function selectAndBook(val) {
+    document.getElementById('roomSelect').value = val;
+    calculateStay();
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function openDemoModal() {
+    const { nights, total, saved } = calculateStay();
+    const roomText = document.getElementById('roomSelect').selectedOptions[0].text;
+    const d1 = document.getElementById('checkIn').value;
+    const d2 = document.getElementById('checkOut').value;
+    document.getElementById('modalDetails').innerHTML = `
+      <strong>${roomText}</strong><br>
+      📅 ${d1} → ${d2} (${nights} nuits)<br>
+      💰 Total Direct : <strong>${total} MAD</strong> (Économie : ${saved} MAD)
+    `;
+    document.getElementById('demoModal').classList.add('open');
+  }
+
+  function closeDemoModal() {
+    document.getElementById('demoModal').classList.remove('open');
+  }
+
+  calculateStay();
+</script>
+</body>
+</html>
