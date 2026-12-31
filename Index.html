@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Riad Dar Souss • Tiznit — Réservation Directe</title>
+<script src="https://tailwindcss.com"></script>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #faf8f5; color: #1c1917; }
+  .font-serif-title { font-family: 'Playfair Display', serif; }
+  [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+  @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+</style>
+</head>
+<body class="antialiased">
+
+<script>
+// === إعدادات التعديل السريع أمام الزبون (10 ثوانٍ) ===
+const CONFIG = {
+  nom: "Riad Dar Souss",
+  ville: "Tiznit",
+  region: "SUD MAROCAIN",
+  whatsapp: "212600044893",
+  adresse: "Avenue Hassan II / Médina Historique, 85000 Tiznit"
+};
+const params = new URLSearchParams(window.location.search);
+if (params.get('nom')) CONFIG.nom = params.get('nom');
+if (params.get('ville')) CONFIG.ville = params.get('ville');
+if (params.get('wa')) CONFIG.whatsapp = params.get('wa').replace(/\D/g, '');
+</script>
+
+<!-- واجهة بطاقة QR الاحترافية (?card=1) -->
+<div id="qr-card-view" class="hidden min-h-screen flex flex-col items-center justify-center p-4 bg-stone-100">
+  <div class="bg-white border-2 border-amber-700/30 rounded-3xl shadow-xl max-w-sm w-full p-6 text-center">
+    <span class="inline-block bg-emerald-950 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-3">RÉSERVATION DIRECTE • 0% COMMISSION</span>
+    <h2 id="card-hotel-name" class="font-serif-title text-2xl font-bold text-stone-900">Riad Dar Souss</h2>
+    <p id="card-hotel-city" class="text-xs font-semibold tracking-widest text-amber-700 uppercase mt-1">TIZNIT • MAROC</p>
+    <div class="my-5 p-3 bg-stone-50 rounded-2xl border border-stone-200 inline-block">
+      <img id="card-qr-img" src="" alt="QR Code" class="w-48 h-48 mx-auto rounded-lg">
+    </div>
+    <p id="card-hotel-phone" class="text-sm font-bold text-stone-800" dir="ltr">+212 600 044 893</p>
+    <p id="card-hotel-addr" class="text-xs text-stone-500 mt-1">Médina Historique, Tiznit</p>
+    <p class="text-xs text-emerald-800 font-medium mt-3 bg-emerald-50 py-2 px-3 rounded-xl">Scannez pour réserver en direct (-15% vs Booking) • امسح الرمز للحجز المباشر</p>
+    <div class="no-print flex gap-2 mt-5">
+      <button onclick="window.print()" class="flex-1 bg-emerald-950 text-white text-xs font-bold py-3 rounded-xl hover:bg-emerald-900">🖨 Imprimer / PDF</button>
+      <button onclick="toggleCard(false)" class="flex-1 bg-stone-200 text-stone-800 text-xs font-bold py-3 rounded-xl hover:bg-stone-300">← Retour</button>
+    </div>
+    <div class="mt-4 pt-3 border-t border-stone-100 text-[10px] text-stone-400">
+      TiqaPro Digital Agency • المعقول ديجيتال | tiqapro.com
+    </div>
+  </div>
+</div>
+
+<!-- الموقع الرئيسي -->
+<div id="main-site">
+  <div class="bg-emerald-950 text-white text-xs py-2 px-4 text-center">
+    <span class="bg-amber-500 text-emerald-950 font-bold px-2 py-0.5 rounded-full mr-1">DÉMO LIVE</span>
+    Plateforme Hôtelière Interactive par <strong>TiqaPro Digital Agency</strong> • 0% Commission
+  </div>
+
+  <header class="bg-white/90 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 id="header-hotel-name" class="font-serif-title text-xl font-bold text-stone-900">Riad Dar Souss</h1>
+        <p id="header-hotel-city" class="text-[11px] font-bold tracking-widest text-amber-700 uppercase">TIZNIT • SUD MAROCAIN</p>
+      </div>
+      <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-full text-xs font-bold">
+        <button onclick="setLang('fr')" class="lang-btn px-2.5 py-1 rounded-full bg-emerald-950 text-white" data-l="fr">FR</button>
+        <button onclick="setLang('en')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="en">EN</button>
+        <button onclick="setLang('de')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="de">DE</button>
+        <button onclick="setLang('es')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="es">ES</button>
+        <button onclick="setLang('ar')" class="lang-btn px-2.5 py-1 rounded-full text-stone-700" data-l="ar">عربي</button>
+        <button onclick="toggleCard(true)" class="px-2.5 py-1 rounded-full bg-amber-600 text-white ml-1">QR 📲</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative bg-stone-900 text-white py-16 px-4 text-center overflow-hidden">
+    <img src="https://pexels.com" alt="Riad" class="absolute inset-0 w-full h-full object-cover opacity-35">
+    <div class="relative max-w-2xl mx-auto">
+      <p id="t-badge" class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2">HOSPITALITÉ AUTHENTIQUE</p>
+      <h2 id="t-hero-title" class="font-serif-title text-3xl sm:text-4xl font-bold leading-tight mb-4">L'Élégance Marocaine, Réservée en Direct</h2>
+      <p id="t-hero-sub" class="text-stone-200 text-sm sm:text-base mb-6">Profitez du meilleur tarif garanti (-15% vs Booking.com) sans commission d'intermédiaire.</p>
+      <a href="#booking-box" id="t-cta" class="inline-block bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-sm px-6 py-3.5 rounded-full shadow-lg transition">Simuler & Réserver (-15% Direct)</a>
+    </div>
+  </section>
