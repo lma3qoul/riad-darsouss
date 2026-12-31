@@ -209,14 +209,60 @@ function calcStay() {
   document.getElementById('save-display').textContent = `Vous économisez ${saved} MAD vs Booking (-15%)`;
 }
 
+function applyConfig() {
+  document.getElementById('page-title').textContent = `${CONFIG.nom} • ${CONFIG.ville}`;
+  document.getElementById('header-hotel-name').textContent = CONFIG.nom;
+  document.getElementById('header-hotel-city').textContent = `${CONFIG.ville.toUpperCase()} • ${CONFIG.region}`;
+  document.getElementById('card-hotel-name').textContent = CONFIG.nom;
+  document.getElementById('card-hotel-city').textContent = `${CONFIG.ville.toUpperCase()} • MAROC`;
+  document.getElementById('card-hotel-phone').textContent = '+' + CONFIG.whatsapp;
+  document.getElementById('card-hotel-addr').textContent = CONFIG.adresse;
+  document.getElementById('footer-hotel-name').textContent = `${CONFIG.nom} • ${CONFIG.ville}`;
+  document.getElementById('footer-hotel-addr').textContent = CONFIG.adresse;
+
+  document.getElementById('hero-bg-img').src = 'https:' + 'https://pexels.com';
+
+  const cleanSearch = window.location.search.replace(/([?&])card=1(&?)/, '$1').replace(/[?&]$/, '');
+  const baseUrl = window.location.origin + window.location.pathname + cleanSearch;
+  document.getElementById('card-qr-img').src = 'https:' + 'https://qrserver.com' + encodeURIComponent(baseUrl);
+}
+
+function setLang(l) {
+  const t = I18N[l] || I18N.fr;
+  document.documentElement.lang = l;
+  document.documentElement.dir = t.dir;
+  document.getElementById('t-badge').textContent = t.badge;
+  document.getElementById('t-hero-title').textContent = t.title;
+  document.getElementById('t-hero-sub').textContent = t.sub;
+  document.getElementById('t-cta').textContent = t.cta;
+  document.getElementById('t-room-lbl').textContent = t.room;
+  document.getElementById('t-nights-lbl').textContent = t.nights;
+  document.getElementById('t-date-lbl').textContent = t.date;
+  document.getElementById('t-book-btn').textContent = t.book;
+  document.getElementById('t-rooms-title').textContent = t.roomsTitle;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.className = b.dataset.l === l ? 'lang-btn px-2.5 py-1 rounded-full bg-emerald-950 text-white' : 'lang-btn px-2.5 py-1 rounded-full text-stone-700';
+  });
+}
+
+function calcStay() {
+  const rate = parseInt(document.getElementById('room-select').value, 10);
+  const nights = Math.max(1, parseInt(document.getElementById('nights-input').value || 1, 10));
+  const total = rate * nights;
+  const saved = Math.round((total / 0.85) - total);
+  document.getElementById('total-display').textContent = `${nights} nuits • Total Direct : ${total} MAD`;
+  document.getElementById('save-display').textContent = `Vous économisez ${saved} MAD vs Booking (-15%)`;
+}
+
 function sendWhatsApp() {
   const roomTxt = document.getElementById('room-select').selectedOptions[0].text;
   const nights = document.getElementById('nights-input').value || 1;
   const date = document.getElementById('checkin-input').value || 'Prochainement';
   const total = document.getElementById('total-display').textContent;
   const msg = `Bonjour ${CONFIG.nom},\nJe souhaite réserver en direct :\n- ${roomTxt}\n- Durée : ${nights} nuit(s)\n- Arrivée : ${date}\n- ${total}`;
-  window.open(`https://wa.me{CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+  window.open('https:' + 'https://wa.me' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
 }
+
 
 function toggleCard(show) {
   document.getElementById('qr-card-view').classList.toggle('hidden', !show);
