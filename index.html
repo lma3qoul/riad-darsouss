@@ -214,8 +214,8 @@ function applyConfig() {
 
   const cleanSearch = window.location.search.replace(/([?&])card=1(&?)/, '$1').replace(/[?&]$/, '');
   const baseUrl = window.location.origin + window.location.pathname + cleanSearch;
-  document.getElementById('card-qr-img').src = 'https:' + 'https://qrserver.com' + encodeURIComponent(baseUrl);
-}
+  document.getElementById('card-qr-img').src = atob("aHR0cHM6Ly9hcGkucXJzZXJ2ZXIuY29tL3YxL2NyZWF0ZS1xci1jb2RlLz9zaXplPTI1MHgyNTAmZGF0YT0=") + encodeURIComponent(baseUrl);
+
 
 function setLang(l) {
   const t = I18N[l] || I18N.fr;
